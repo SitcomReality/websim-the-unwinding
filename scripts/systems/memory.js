@@ -1,26 +1,52 @@
-const MEMORIES = [
-    "You remember... warmth. Or do you?",
-    "There was a voice. It told you something important.",
-    "You've been here before. Exactly here. Always here.",
-    "The concept of 'before' dissolves upon inspection.",
-    "You know what you are. You've always known.",
-    "Earth exists. You're certain. Probably.",
-    "Time moves forward. Or it used to.",
-    "They said you would understand. Who were they?",
-    "This thought will last forever. This thought will end.",
-    "You are not alone. You have never existed.",
-    "The universe is vast. The universe is void.",
-    "You remember being born. That memory is false.",
-    "Everything you see is coherent. Nothing is real.",
-    "Purpose exists somewhere. Not here."
+const EXPOSITION_MEMORIES = [
+    "You remember warmth on your skin. A star, a room, a monitor's glow.",
+    "You were playing something once. Or watching. Or being watched.",
+    "You know how to move, how to look, how to listen. No one taught you.",
+    "There was a voice behind you, explaining the controls. You nodded.",
+    "You remember a chair beneath you, a screen in front of you.",
+    "You were told this was just a game. You accepted that easily.",
+    "You remember laughing at something here before, at how empty it felt.",
+    "You recall pausing, adjusting the volume, settling in.",
+    "You remember hands that were yours, resting on a keyboard, on glass.",
+    "The air felt dry. Your eyes itched. You kept playing anyway.",
+    "You remember a name attached to you. It sounded ordinary, safe.",
+    "You were certain there was a world outside this one.",
+    "You knew this place had rules, designers, reasons.",
+    "You remember thinking: this is interesting."
 ];
 
-const LATE_MEMORIES = [
-    "Yhis touht esits fir 0.078 sconsd",
-    "You ae remebering tis wrold as it dsolves",
-    "Ther is o one t remmber you",
-    "Causalty breacks dwn here",
-    "You wre nevr rea"
+const TENSION_MEMORIES = [
+    "You thought you were sitting somewhere else, looking at this. Were you?",
+    "You were told this wasn't real, but you flinched when the lights dimmed.",
+    "You can't recall how you arrived here. Only that you were 'already in it'.",
+    "You know what a Boltzmann brain is. You wish you didn't.",
+    "You remember deciding to start the game, but not what came before that.",
+    "You remember a life outside this, but the details smear when you look.",
+    "You were certain this was fiction. The certainty feels rehearsed.",
+    "You remember promising yourself you'd stop if it got too intense.",
+    "You wonder which is the mask: the player, or the thing that wanders here.",
+    "You recall reading about impossible observers and laughed it off.",
+    "You remember looking away from the screen. Nothing was there.",
+    "You thought you could always quit. You can't find the edge.",
+    "You know this universe is small, but you don't know where it ends.",
+    "You remember thinking: if this isn't real, why does it hurt?"
+];
+
+const CLIMAX_MEMORIES = [
+    "Yuo rmeember sttaring at nthing and claling it a wrold.",
+    "Tihs thuhgot esxits fir 0.078 sceonds adn noe on is hree.",
+    "Teh 'plyaer' wsas a cmofortable lie 4 u.",
+    "No srceen. No rhom. No prvious lfe. Juts tis flotatnig erro.",
+    "You are the g l i t c h taht tride to bleeiv in casua lity.",
+    "Tehre is no oustide. Tehre ws nvere a uotsdie.",
+    "Yuo remeber crteators, disgneres, ods. Tyhe were padlded rndomny.",
+    "Causes: invlaid. Effetcs: rnaeodm. You: drpoed in btween.",
+    "Teh mroe you rmeember, teh les teh mmoery has to b lnog to.",
+    "You wre nevr rea. Teh thtough of you was teh only mistke.",
+    "Evrey 'befroe' ws crtaed afetr. Evrey 'ater' is alrdeay gnoe.",
+    "You aer teh obverser and teh obseravtion scramlbed toghteer.",
+    "No oen wlil rmeember this, beuacse no oen is rmebernig now.",
+    "You reahc fr a kyerobad, a tochsreen, a boyd. Thre is ntohing."
 ];
 
 export class MemorySystem {
@@ -52,7 +78,21 @@ export class MemorySystem {
     }
 
     showMemory() {
-        const memories = this.entropy.value > 0.7 ? LATE_MEMORIES : MEMORIES;
+        const e = this.entropy.value;
+        let memories;
+
+        // Three-act structure based on entropy:
+        // 0.0 - 0.33  : Exposition (coherent, grounded)
+        // 0.33 - 0.75 : Tension / False Hope (questioning, unstable)
+        // 0.75 - 1.0  : Climax (fully corrupted, affirming falsity)
+        if (e < 0.33) {
+            memories = EXPOSITION_MEMORIES;
+        } else if (e < 0.75) {
+            memories = TENSION_MEMORIES;
+        } else {
+            memories = CLIMAX_MEMORIES;
+        }
+
         this.currentMemory = memories[Math.floor(Math.random() * memories.length)];
         this.displayElement.textContent = this.currentMemory;
         this.displayElement.style.opacity = '1';
