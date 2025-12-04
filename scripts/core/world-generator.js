@@ -100,7 +100,7 @@ export class WorldGenerator {
 
     createAmbience() {
         // Particle system for atmosphere
-        const particleCount = 500;
+        const particleCount = 1500;
         const particles = new THREE.BufferGeometry();
         const positions = new Float32Array(particleCount * 3);
 
@@ -112,11 +112,15 @@ export class WorldGenerator {
 
         particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
+        // Brighter, slightly larger stars with additive blending for pop
         const material = new THREE.PointsMaterial({
             color: 0xffffff,
-            size: 0.1,
+            size: 0.45,
             transparent: true,
-            opacity: 0.3
+            opacity: 0.9,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            sizeAttenuation: true
         });
 
         const particleSystem = new THREE.Points(particles, material);
