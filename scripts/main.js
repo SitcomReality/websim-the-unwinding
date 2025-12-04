@@ -15,7 +15,7 @@ class TheUnwinding {
 
         this.initScene();
         this.initSystems();
-        this.startGame();
+        this.showIntro();
     }
 
     initScene() {
@@ -55,6 +55,32 @@ class TheUnwinding {
 
         // Events
         this.entropy.on('death', () => this.onDeath());
+    }
+
+    showIntro() {
+        const introScreen = document.getElementById('intro-screen');
+        const startButton = document.getElementById('intro-start');
+
+        const startGame = () => {
+            introScreen.classList.add('hidden');
+            document.removeEventListener('keydown', onKeyDown);
+            startButton.removeEventListener('click', onClick);
+            this.startGame();
+        };
+
+        const onClick = (e) => {
+            e.stopPropagation();
+            startGame();
+        };
+
+        const onKeyDown = (e) => {
+            if (e.code === 'Space' || e.code === 'Enter') {
+                startGame();
+            }
+        };
+
+        startButton.addEventListener('click', onClick);
+        document.addEventListener('keydown', onKeyDown);
     }
 
     startGame() {

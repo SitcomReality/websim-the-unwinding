@@ -14,6 +14,8 @@ export class Player {
         
         this.keys = {};
         this.mouse = { x: 0, y: 0, locked: false };
+
+        this.canvas = document.getElementById('game-canvas');
         
         this.initControls();
     }
@@ -24,12 +26,14 @@ export class Player {
         window.addEventListener('keyup', (e) => this.keys[e.code] = false);
         
         // Mouse look
-        document.addEventListener('click', () => {
-            document.body.requestPointerLock();
-        });
+        if (this.canvas && this.canvas.requestPointerLock) {
+            this.canvas.addEventListener('click', () => {
+                this.canvas.requestPointerLock();
+            });
+        }
         
         document.addEventListener('pointerlockchange', () => {
-            this.mouse.locked = document.pointerLockElement === document.body;
+            this.mouse.locked = document.pointerLockElement === this.canvas;
         });
         
         document.addEventListener('mousemove', (e) => {
