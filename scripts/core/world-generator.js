@@ -6,6 +6,9 @@ export class WorldGenerator {
         this.entropy = entropy;
         this.geometry = [];
         this.lights = [];
+
+        // Initialize perlin permutation table for this instance
+        this.constructor_init();
     }
 
     generate() {
