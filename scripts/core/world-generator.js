@@ -197,6 +197,3 @@ export class WorldGenerator {
         for(let i = 0; i < 256; i++) this.p[i] = this.p[i + 256] = permutation[i % permutation.length];
     }
 }
-
-// Initialize perlin table
-WorldGenerator.prototype.constructor_init.call(WorldGenerator.prototype);
